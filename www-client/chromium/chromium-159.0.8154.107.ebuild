@@ -160,7 +160,6 @@ COMMON_DEPEND="
 	sys-apps/dbus:=
 	media-libs/flac:=
 	sys-libs/zlib:=[minizip]
-	dev-cpp/safeint
 	!headless? (
 		>=app-accessibility/at-spi2-core-2.46.0:2
 		media-libs/mesa:=[X?,wayland?]
@@ -530,6 +529,7 @@ src_prepare() {
 		"${FILESDIR}/chromium-159-revert-web-bundle-parser-crubit.patch"
 		"${FILESDIR}/chromium-159-athm-cxx-bridge.patch"
 		"${FILESDIR}/chromium-159-bindgen-libclang-paths.patch"
+		"${FILESDIR}/chromium-159-channel-aware-build.patch"
 	)
 
 	# So many fontconfig magic numbers to cover
@@ -954,6 +954,7 @@ src_prepare() {
 		third_party/rust
 		third_party/ruy
 		third_party/s2cellid
+		third_party/safeint
 		third_party/search_engines_data
 		third_party/securemessage
 		third_party/selenium-atoms
